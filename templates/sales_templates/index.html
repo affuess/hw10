@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>CRM Система Продажів</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body style="background-color: #fafafa;">
+    <nav class="teal darken-3">
+        <div class="nav-wrapper container">
+            <a href="/" class="brand-logo">Sales Project</a>
+            <ul class="right">
+                <li><a href="/reports/" class="btn amber darken-2"><i class="material-icons left">insert_chart</i>Звіти та Аналітика</a></li>
+                <li><a href="/seed/" class="btn grey darken-3">Заповнити базу даних</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 30px;">
+        <div class="card white" style="padding: 20px; border-radius: 8px;">
+            <h5><i class="material-icons left">people</i> База Покупців</h5>
+            <table class="striped">
+                <thead><tr><th>Покупець</th><th>Email</th><th>Дії</th></tr></thead>
+                <tbody>
+                    {% for c in customers %}
+                    <tr>
+                        <td>{{ c }}</td><td>{{ c.email }}</td>
+                        <td>
+                            <a href="/customer/edit/{{ c.id }}/" class="blue-text"><i class="material-icons">edit</i></a>
+                            <a href="/customer/delete/{{ c.id }}/" class="red-text" onclick="return confirm('Видалити покупця?')"><i class="material-icons">delete</i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card white" style="padding: 20px; border-radius: 8px;">
+            <h5><i class="material-icons left">business_center</i> Наші Продавці</h5>
+            <table class="striped">
+                <thead><tr><th>ПІБ</th><th>Комісійні</th><th>Дії</th></tr></thead>
+                <tbody>
+                    {% for s in sellers %}
+                    <tr>
+                        <td>{{ s }}</td><td>{{ s.commission }}%</td>
+                        <td>
+                            <a href="/seller/edit/{{ s.id }}/" class="blue-text"><i class="material-icons">edit</i></a>
+                            <a href="/seller/delete/{{ s.id }}/" class="red-text" onclick="return confirm('Видалити продавця?')"><i class="material-icons">delete</i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card white" style="padding: 20px; border-radius: 8px;">
+            <h5><i class="material-icons left">local_mall</i> Каталог Товарів</h5>
+            <table class="striped">
+                <thead><tr><th>Товар</th><th>Вартість</th><th>Дії</th></tr></thead>
+                <tbody>
+                    {% for p in products %}
+                    <tr>
+                        <td>{{ p.name }}</td><td>{{ p.price }} ₴</td>
+                        <td>
+                            <a href="/product/edit/{{ p.id }}/" class="blue-text"><i class="material-icons">edit</i></a>
+                            <a href="/product/delete/{{ p.id }}/" class="red-text" onclick="return confirm('Видалити товар?')"><i class="material-icons">delete</i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card white" style="padding: 20px; border-radius: 8px;">
+            <h5><i class="material-icons left">receipt_long</i> Історія Продажів</h5>
+            <table class="striped">
+                <thead><tr><th>Покупець</th><th>Продавець</th><th>Товар</th><th>К-сть</th><th>Дата</th><th>Разом</th><th>Дії</th></tr></thead>
+                <tbody>
+                    {% for sale in sales %}
+                    <tr>
+                        <td>{{ sale.customer }}</td><td>{{ sale.seller }}</td><td>{{ sale.product.name }}</td>
+                        <td>{{ sale.quantity }}</td><td>{{ sale.sale_date }}</td><td>{{ sale.total_price }} ₴</td>
+                        <td>
+                            <a href="/sale/edit/{{ sale.id }}/" class="blue-text"><i class="material-icons">edit</i></a>
+                            <a href="/sale/delete/{{ sale.id }}/" class="red-text" onclick="return confirm('Скасувати чек?')"><i class="material-icons">delete</i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

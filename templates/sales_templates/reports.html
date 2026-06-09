@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Модуль Аналітики</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+</head>
+<body style="background-color: #f0f4f8; padding-bottom: 60px;">
+    <nav class="amber darken-3">
+        <div class="nav-wrapper container">
+            <a href="/reports/" class="brand-logo black-text">Аналітичний Центр (Завдання 3 & 4)</a>
+            <ul class="right"><li><a href="/" class="btn teal darken-3">Головна сторінка</a></li></ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 30px;">
+        <div class="card teal lighten-5" style="padding: 20px; border-radius: 8px;">
+            <h5>🏆 Абсолютні лідери {% if start_date %} за проміжок з {{ start_date }} по {{ end_date }}{% endif %}</h5>
+            <div class="row" style="margin-top: 25px;">
+                <div class="col s12 m4">
+                    <div class="card white" style="padding: 15px; text-align: center;">
+                        <h6>📦 Топ Товар</h6>
+                        <p style="font-size: 1.2rem; font-weight: bold;" class="teal-text text-darken-4">{{ top_product.name|default:"Немає продажів" }}</p>
+                    </div>
+                </div>
+                <div class="col s12 m4">
+                    <div class="card white" style="padding: 15px; text-align: center;">
+                        <h6>💰 Кращий Продавець</h6>
+                        <p style="font-size: 1.2rem; font-weight: bold;" class="green-text text-darken-4">{{ top_seller|default:"Немає продажів" }}</p>
+                    </div>
+                </div>
+                <div class="col s12 m4">
+                    <div class="card white" style="padding: 15px; text-align: center;">
+                        <h6>👤 Покупець Року</h6>
+                        <p style="font-size: 1.2rem; font-weight: bold;" class="orange-text text-darken-4">{{ top_customer|default:"Немає покупок" }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <form method="GET" class="row">
+                <div class="input-field col s4"><input type="date" name="start_date" value="{{ start_date }}"><label>Початок періоду</label></div>
+                <div class="input-field col s4"><input type="date" name="end_date" value="{{ end_date }}"><label>Кінець періоду</label></div>
+                <div class="col s4" style="padding-top: 20px;"><button type="submit" class="btn teal darken-2">Аналізувати час</button></div>
+            </form>
+        </div>
+
+        <h4 style="margin-top: 40px;">Вибіркова генерація звітів</h4>
+        <div class="row">
+            <div class="col s12 m6">
+                <div class="card white" style="padding: 20px; min-height: 200px;">
+                    <h6>Покупці конкретного продавця</h6>
+                    <form method="GET">
+                        <select name="seller_id" class="browser-default" style="margin: 15px 0;">
+                            {% for s in all_sellers %}<option value="{{ s.id }}">{{ s }}</option>{% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-small">Показати список</button>
+                    </form>
+                    {% if customers_by_seller %}
+                        <ul class="collection" style="margin-top: 15px;">
+                            {% for c in customers_by_seller %}<li class="collection-item">{{ c }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col s12 m6">
+                <div class="card white" style="padding: 20px; min-height: 200px;">
+                    <h6>Фінансовий підсумок за день</h6>
+                    <form method="GET">
+                        <input type="date" name="sale_date" value="{{ selected_date }}" style="margin: 10px 0;">
+                        <button type="submit" class="btn btn-small">Порахувати касу</button>
+                    </form>
+                    {% if sales_by_date %}
+                        <p style="margin-top: 15px;"><b>Сумарний виторг:</b> <span class="green-text" style="font-size: 1.3rem; font-weight: bold;">{{ total_sum_date }} ₴</span></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card white" style="padding: 20px;">
+            <h6>Взаємозв'язки по конкретному товару</h6>
+            <form method="GET">
+                <select name="product_id" class="browser-default" style="margin: 15px 0;">
+                    {% for p in all_products %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+                </select>
+                <button type="submit" class="btn btn-small">Знайти учасників торгівлі</button>
+            </form>
+            {% if selected_product %}
+                <div class="row" style="margin-top: 20px;">
+                    <div class="col s6">
+                        <h6>Продали цей товар:</h6>
+                        {% for s in sellers_by_product %}<div class="chip font-weight-bold">{{ s }}</div>{% empty %}Ніхто{% endfor %}
+                    </div>
+                    <div class="col s6">
+                        <h6>Купили цей товар:</h6>
+                        {% for c in customers_by_product %}<div class="chip font-weight-bold">{{ c }}</div>{% empty %}Ніхто{% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

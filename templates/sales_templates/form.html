@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування елемента</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+</head>
+<body style="background-color: #eceff1; padding-top: 60px;">
+    <div class="container" style="max-width: 480px;">
+        <div class="card white" style="padding: 30px; border-radius: 8px;">
+            <h5>Форма зміни інформації</h5>
+            <form method="POST" style="margin-top: 25px;">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn teal darken-3">Зберегти дані</button>
+                    <a href="/" class="btn grey right black-text lighten-2">Назад</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
